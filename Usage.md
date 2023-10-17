@@ -59,7 +59,27 @@ extractor \
  --out-dir $out_dir
 ```
 3. *Generating* streamlines that connect to the ROI(s) (see the `--generate` flag, FEATURE IS IN BETA).
+```
+subject="sub-XX" # Subject name as found in FreeSurfer subjects directory
+wmfod="/path/to/wmfod.nii.gz" # White matter FOD image for tractography
+roi1="/path/to/roi1.gii" # A binary ROI defined on the FreeSurfer surface
+roi1_name="Left_IFG" # A descriptive ROI name for file output names
+roi2="/path/to/roi2.gii" # A binary ROI defined on the FreeSurfer surface
+roi2_name="Left_STG" # A descriptive ROI name for file output names
+hemi="lh" # FreeSurfer hemi name corresponding to the ROIs (see documentation for if rois are in different hemis)
+out_dir="/path/to/outputs/"
 
+extractor \
+--subject $subject \
+ --generate \
+ --wmfod $wmfod \
+ --roi1 $roi1 \
+ --roi1-name $roi1_name \
+ --roi2 $roi2 \
+ --roi2-name $roi2_name \
+ --hemi $hemi \
+ --out-dir $out_dir
+```
 ## All arguments
 Please review the full argument space below:
 ```
