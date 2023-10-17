@@ -250,6 +250,8 @@ Options for Visualization:
   --camera-angle {saggital,axial}, --camera_angle {saggital,axial}
                         Camera angle for visualization. Default is 'saggital.'
  ```
+## Outputs
+TO ADD!
 
 # `streamline_scalar`
 The `streamline_scalar` function can be used to find summary stats of a given scalar map (e.g. fractional anisotropy) within a given tract, as well as produce tract-profiles for these scalars along the length of the tract. This is a utility function that can be run after or independent from the `extractor` command.
@@ -303,3 +305,6 @@ options:
   --overwrite, --no-overwrite
                         Whether to overwrite outputs. Default is to overwrite. (default: True)
 ```
+
+## Outputs
+TO ADD!
