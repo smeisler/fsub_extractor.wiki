@@ -24,6 +24,8 @@ roi1="/path/to/roi1.gii" # A binary ROI defined on the FreeSurfer surface
 roi1_name="Left_IFG" # A descriptive ROI name for file output names
 hemi="lh" # FreeSurfer hemi name corresponding to the ROI
 out_dir="/path/to/outputs/"
+fs_dir="/path/to/freesurfer/outputs/" # FreeSurfer subjects dir
+
 
 extractor \
 --subject $subject \
@@ -33,6 +35,7 @@ extractor \
  --roi1-name $roi1_name \
  --hemi $hemi \
  --out-dir $out_dir
+ --fs-dir $fs_dir
 ```
 2. Deriving streamlines that connect a pair of ROIs.
     * Whole-brain or segmented bundles can work, depending on the ROI locations and sizes.
@@ -46,6 +49,8 @@ roi2="/path/to/roi2.gii" # A binary ROI defined on the FreeSurfer surface
 roi2_name="Left_STG" # A descriptive ROI name for file output names
 hemi="lh" # FreeSurfer hemi name corresponding to the ROIs (see documentation for if rois are in different hemis)
 out_dir="/path/to/outputs/"
+fs_dir="/path/to/freesurfer/outputs/" # FreeSurfer subjects dir
+
 
 extractor \
 --subject $subject \
@@ -57,6 +62,7 @@ extractor \
  --roi2-name $roi2_name \
  --hemi $hemi \
  --out-dir $out_dir
+ --fs-dir $fs_dir
 ```
 3. *Generating* streamlines that connect to the ROI(s) (see the `--generate` flag, FEATURE IS IN BETA).
 ```
@@ -68,6 +74,7 @@ roi2="/path/to/roi2.gii" # A binary ROI defined on the FreeSurfer surface
 roi2_name="Left_STG" # A descriptive ROI name for file output names
 hemi="lh" # FreeSurfer hemi name corresponding to the ROIs (see documentation for if rois are in different hemis)
 out_dir="/path/to/outputs/"
+fs_dir="/path/to/freesurfer/outputs/" # FreeSurfer subjects dir
 
 extractor \
 --subject $subject \
@@ -79,6 +86,8 @@ extractor \
  --roi2-name $roi2_name \
  --hemi $hemi \
  --out-dir $out_dir
+ --fs-dir $fs_dir
+
 ```
 ## All arguments
 Please review the full argument space below:
@@ -244,6 +253,21 @@ Options for Visualization:
 
 # `streamline_scalar`
 The `streamline_scalar` function can be used to find summary stats of a given scalar map (e.g. fractional anisotropy) within a given tract, as well as produce tract-profiles for these scalars along the length of the tract. This is a utility function that can be run after or independent from the `extractor` command.
+
+As an example:
+```
+subject="sub-XX" # Subject name as found in FreeSurfer subjects directory
+tract="/path/to/fsub.tck" # One of the outputs from FSuB extraction
+scalar="/path/to/fa.nii.gz" # A scalar map to sample the tract on
+scalar_name="Fractional_Anisotropy" # A binary ROI defined on the FreeSurfer surface
+out_dir="/path/to/outputs/"
+
+streamline_scalar \
+ --subject $subject \
+ --scalar_paths $scalar \
+ --scalar_names $scalar_name \
+ --out-dir $out_dir
+```
 
 ## All Arguments
 ```
