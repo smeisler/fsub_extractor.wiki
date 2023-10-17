@@ -16,8 +16,48 @@ We are drafting a paper about recommendations for neuroimaging acquisition and p
 This is the primary function of the toolbox. The `extractor` function has three main use cases:
 1. Deriving *all* streamlines that connect to an ROI.
     * Best-suited for looking at segmented bundles, as opposed to whole-brain tractograms.
+```
+subject="sub-XX" # Subject name as found in FreeSurfer subjects directory
+tract="/path/to/AF_left.tck" # Tract to work with
+tract_name="Left_Arcuate" # Descriptive tract name for file output names
+roi1="/path/to/roi1.gii" # A binary ROI defined on the FreeSurfer surface
+roi1_name="Left_IFG" # A descriptive ROI name for file output names
+hemi="lh" # FreeSurfer hemi name corresponding to the ROI
+out_dir="/path/to/outputs/"
+
+extractor \
+--subject $subject \
+ --tract $tract \
+ --tract-name $tract_name \
+ --roi1 $roi1 \
+ --roi1-name $roi1_name \
+ --hemi $hemi \
+ --out-dir $out_dir
+```
 2. Deriving streamlines that connect a pair of ROIs.
     * Whole-brain or segmented bundles can work, depending on the ROI locations and sizes.
+```
+subject="sub-XX" # Subject name as found in FreeSurfer subjects directory
+tract="/path/to/wholebrain.tck" # In this example we use a wholebrain tractogram
+tract_name="Wholebrain" # Descriptive tract name for file output names
+roi1="/path/to/roi1.gii" # A binary ROI defined on the FreeSurfer surface
+roi1_name="Left_IFG" # A descriptive ROI name for file output names
+roi2="/path/to/roi2.gii" # A binary ROI defined on the FreeSurfer surface
+roi2_name="Left_STG" # A descriptive ROI name for file output names
+hemi="lh" # FreeSurfer hemi name corresponding to the ROIs (see documentation for if rois are in different hemis)
+out_dir="/path/to/outputs/"
+
+extractor \
+--subject $subject \
+ --tract $tract \
+ --tract-name $tract_name \
+ --roi1 $roi1 \
+ --roi1-name $roi1_name \
+ --roi2 $roi2 \
+ --roi2-name $roi2_name \
+ --hemi $hemi \
+ --out-dir $out_dir
+```
 3. *Generating* streamlines that connect to the ROI(s) (see the `--generate` flag, FEATURE IS IN BETA).
 
 ## All arguments
