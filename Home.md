@@ -1,1 +1,1 @@
-Welcome to the `fsub_extractor` wiki!
+Welcome to the `fsub_extractor` wiki! This page includes installation and usage instructions.
