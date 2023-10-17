@@ -16,7 +16,7 @@ pip install -e .    # for developer to update
 ```
 
 ### Dependencies
-Dependencies include (code might work with lower versions, but has not been extensively tested):
+Dependencies include (code might work with other later or earlier versions, but has not been extensively tested):
 
 - Python >= 3.9.0
 - MRTrix >= 3.0.3
