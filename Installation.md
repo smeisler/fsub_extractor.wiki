@@ -18,12 +18,12 @@ pip install -e .    # for developer to update
 ### Dependencies
 Dependencies include (code might work with lower versions, but has not been extensively tested):
 
-Python >= 3.9.0
-MRTrix >= 3.0.3
-DIPY >= 1.5.0
-vtk >= 9.1.0
-Fury >= 0.8.0
-FreeSurfer >= 7.2.0
+- Python >= 3.9.0
+- MRTrix >= 3.0.3
+- DIPY >= 1.5.0
+- vtk >= 9.1.0
+- Fury >= 0.8.0
+- FreeSurfer >= 7.2.0
 
 ## Install from PyPi
 We will update this when have a version distributed on PyPi. Dependencies should be installed as part of the `pip` install process.
