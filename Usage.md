@@ -9,6 +9,9 @@ If you are using this software, you should be at the point in your analysis wher
     * This is needed to create the GMWMI and project ROIs into the white matter.
 * Functional ROIs should be in the same space as FreeSurfer outputs. If DWI is in a different space (e.g., rotated to ACPC like in _QSIPrep_), a transformation can be supplied to define the rotation between _FreeSurfer_ and DWI space (`--fs2dwi`).
 
+## Recommendations for preparing data
+We are drafting a paper about recommendations for neuroimaging acquisition and processing for FSuB analysis. Stay tuned!
+
 # `extractor`
 This is the primary function of the toolbox. The `extractor` function has three main use cases:
 1. Deriving *all* streamlines that connect to an ROI.
