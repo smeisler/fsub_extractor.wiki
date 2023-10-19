@@ -1,7 +1,7 @@
 # Prerequisites
 If you are using this software, you should be at the point in your analysis where you have:
 * Preprocessed DWI, with tract-files of interest.
-    * .trk or .tck; could be whole-brain or segmented bundles.
+    * `.trk` or `.tck`; could be whole-brain or segmented bundles.
     * You might also have scalar maps (e.g., FA, MD, NODDI metrics; `.nii.gz`) that you want to get streamline values for.
 * BINARY masks of ROIs, e.g. from fMRI GLM clusters.
     * Can be defined in volumetric space (`.nii.gz`) or surface space (`.gii` (preferred), `.mgz`,`.label`).
