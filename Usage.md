@@ -34,7 +34,7 @@ extractor \
  --roi1 $roi1 \
  --roi1-name $roi1_name \
  --hemi $hemi \
- --out-dir $out_dir
+ --out-dir $out_dir \
  --fs-dir $fs_dir
 ```
 2. Deriving streamlines that connect a pair of ROIs.
@@ -61,7 +61,7 @@ extractor \
  --roi2 $roi2 \
  --roi2-name $roi2_name \
  --hemi $hemi \
- --out-dir $out_dir
+ --out-dir $out_dir \
  --fs-dir $fs_dir
 ```
 3. *Generating* streamlines that connect to the ROI(s) (see the `--generate` flag, FEATURE IS IN BETA).
@@ -85,7 +85,7 @@ extractor \
  --roi2 $roi2 \
  --roi2-name $roi2_name \
  --hemi $hemi \
- --out-dir $out_dir
+ --out-dir $out_dir \
  --fs-dir $fs_dir
 
 ```
