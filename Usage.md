@@ -308,3 +308,6 @@ options:
 
 ## Outputs
 TO ADD!
+
+# Visualize your outputs
+(Emily to add)
