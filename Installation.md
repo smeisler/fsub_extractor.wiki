@@ -1,5 +1,6 @@
 ## Install from GitHub
 (Currently the only working method)
+We recommend installing the `fsub_extractor` and dependencies in a dedicated virtual environment (e.g., Anaconda)
 ```
 # Clone the master branch
 git clone https://github.com/smeisler/fsub-extractor.git
