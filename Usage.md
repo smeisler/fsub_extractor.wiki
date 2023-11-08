@@ -251,7 +251,22 @@ Options for Visualization:
                         Camera angle for visualization. Default is 'saggital.'
  ```
 ## Outputs
-TO ADD!
+### `anat`
+1. `sub-XX_space-[DWI/FS]_desc-5tt.nii.gz`: Five tissue type image derived from FreeSurfer or preprocessed T1 inputs. Used to create the GMWMI image.
+2. `sub-XX_space-[DWI/FS]_desc-gmwmi.nii.gz`: The Gray Matter White Matter Interface, in DWI or FreeSurfer space, depending on if registratino between the spaces was requested.
+3. `sub-XX_space-[DWI/FS]_rec-binarized_desc-gmwmi.nii.gz`: The Gray Matter White Matter Interface that has been binarized at the `--gmwmi-thresh`.
+### `dwi`
+1. `sub-XX_[TRACT_NAME]_[ROI_NAME]_desc-fsub.tck`: The final FSuB
+2. `sub-01_[TRACT_NAME]_[ROI_NAME]_desc-assignments.txt`: Which streamlines got assigned to the FSuB
+3. `sub-01_[TRACT_NAME]_[ROI_NAME]_desc-connectome.txt`: Not relevant.
+### `func`
+1. `sub-XX_rec-vol2surf_space-[DWI/FS]_desc-[ROI_NAME].mgz`: Surface projected ROI (if input was volumetric)
+2. `sub-XX_rec-surf2vol_space-[DWI/FS]_desc-[ROI_NAME].nii.gz`: ROI projected into white matter as volumetric mask
+3. `sub-XX_rec-regridded_desc-[ROI_NAME].nii.gz`: ROI mask regridded to same resolution as GMWMI
+4. `sub-XX_rec-intersected_desc-[ROI_NAME].nii.gz`: ROI mask intersected with GMWMI
+
+## Visualize your outputs
+(Emily to add)
 
 # `streamline_scalar`
 The `streamline_scalar` function can be used to find summary stats of a given scalar map (e.g. fractional anisotropy) within a given tract, as well as produce tract-profiles for these scalars along the length of the tract. This is a utility function that can be run after or independent from the `extractor` command.
@@ -307,7 +322,4 @@ options:
 ```
 
 ## Outputs
-TO ADD!
-
-# Visualize your outputs
-(Emily to add)
+To add!
