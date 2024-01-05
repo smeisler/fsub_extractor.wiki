@@ -266,7 +266,17 @@ Options for Visualization:
 4. `sub-XX_rec-intersected_desc-[ROI_NAME].nii.gz`: ROI mask intersected with GMWMI
 
 ## Visualize your outputs
-(Emily to add)
+
+After intersecting your functional regions of interest with your bundle, you can visualize the results using the `fury_viz` package. Here is a tutorial for how to use the package using the data from subj01 from the Natural Scenes Dataset (Allen et al., 2021). In this example, we are going to visualize the sub-bundle of the Arcuate Fasciculus that connects to mOTS-words, a region in high-level visual cortex that is selective for words compared to other categories of stimuli. The data to follow along with this example can be found on [OSF](https://osf.io/zf5q7/files/osfstorage#).
+
+First you will need to import the `fury_viz` package from `fsub_extractor`
+
+```
+from fsub_extractor.utils.fury_viz as fv
+import pandas as pd
+import os.path as op
+```
+
 
 # `streamline_scalar`
 The `streamline_scalar` function can be used to find summary stats of a given scalar map (e.g. fractional anisotropy) within a given tract, as well as produce tract-profiles for these scalars along the length of the tract. This is a utility function that can be run after or independent from the `extractor` command.
