@@ -269,7 +269,7 @@ Options for Visualization:
 
 After intersecting your functional regions of interest with your bundle, you can visualize the results using the `fury_viz` package. Here is a tutorial for how to use the package using the data from subj01 from the Natural Scenes Dataset (Allen et al., 2021). In this example, we are going to visualize the sub-bundle of the Arcuate Fasciculus that connects to mOTS-words, a region in high-level visual cortex that is selective for words compared to other categories of stimuli. The data to follow along with this example can be found on [OSF](https://osf.io/zf5q7/files/osfstorage#).
 
-First you will need to import the `fury_viz` package from `fsub_extractor`:
+First you will need to import the `fury_viz` package from `fsub_extractor`.
 ```
 from fsub_extractor.utils.fury_viz as fv
 import pandas as pd
@@ -277,7 +277,7 @@ import os.path as op
 ```
 Fury visualizations (https://fury.gl/latest/index.html) are “scenes” with “actors”. The `fury_viz` module has functions to define the actors for the scene, which will be the streamlines, ROIs, and underlying anatomy (as “slices”).
 
-Let's start by defining some variables that we will use in the rest of the code:
+Let's start by defining some variables that we will use in the rest of the code.
 ```
 sub='subj01'
 hemi='lh'
@@ -285,14 +285,14 @@ output_dir="../"
 ```
 We can define streamline actors to represent the bundle and sub-bundle using `define_streamline_actor`, which takes in a tck file, a path to a reference anatomy, a color and an optional opacity value and creates a fury object to represent the streamlines. 
 
-Here we can define an actor for the entire bundle, the Arcuate Fasciculus, that we will render in red, with a low opacity value:
+Here we can define an actor for the entire bundle, the Arcuate Fasciculus, that we will render in red, with a low opacity value
 ```
 tck=op.join(output_dir,sub,"dwi","sub-01_space-T1w_desc-preproc_dwi_space-RASMM_model-probCSD_algo-AFQ_desc-ARCL_tractography.tck") ref_anatomy=op.join(output_dir,sub,"anat","sub-01_desc-preproc_T1w.nii")
 color=[1,0,0]
 
 bundle_actor=fv.define_streamline_actor(tck, ref_anatomy, color, opacity=0.05)
 ```
-We will create a second streamline actor to represent the sub-bundle of Arcuate Fasciculus that connects to our functional ROI, mOTS-words in white:
+We will create a second streamline actor to represent the sub-bundle of Arcuate Fasciculus that connects to our functional ROI, mOTS-words in white.
 ```
 tck=op.join(output_dir,sub,"dwi","subj01_lh_AF_mOTS_words_demo_desc-fsub.tck") 
 color=[1,1,1]
@@ -300,15 +300,31 @@ color=[1,1,1]
 fsub_actor=fv.define_streamline_actor(tck, ref_anatomy, color, opacity=0.05)
 ```
 
-Next, we will define an ROI actor to represent mOTS-words (the functional ROI that was used in the analysis) using `define_roi_actor`, which takes in a nifti file, a color, an optional opacity value, and an optional ROI value (for a nifti file where different values represent different ROIs)
+Next, we will define an ROI actor to represent mOTS-words (the functional ROI that was used in the analysis) using `define_roi_actor`, which takes in a nifti file, a color, an optional opacity value, and an optional ROI value (for a nifti file where different values represent different ROIs).
 ```
 path_to_roi=op.join(output_dir,"extractor_outputs",sub,"func","subj01_rec-label2vol_space-DWI_des-mOTS_words_demo.nii.gz")
 color=[1,1,1]
 roi_actor=fv.define_roi_actor(path_to_roi,color)
 ```
+Finally, we define the slice actors, using define_slice_actor which will allow us to view the underlying anatomy. Slice actor takes in a reference anatomy (e.g., path to T1), view (‘sagittal’ or ‘axial’), and offset (by default the slice will be in the middle of the nifti image, -1 moves the slice to the bottom or left of the image, +1 moves the slice to the top or the right of the image).
+```
+sagittal_slice_actor=fv.define_slice_actor(ref_anatomy,view="sagittal",offset=-.1)
+axial_slice_actor=fv.define_slice_actor(ref_anatomy,view="axial",offset=-0.35)
+```
+You can combine all of the actors you’ve defined using visualize_bundles. The only mandatory arguments are a list of streamline actors, and whether or not you want the visualization to be interactive (1 = interactive, 0 = static). All actors (streamline, roi, and slices) are expected to be a list, you can include multiple of each actor type in the final scene. Here we will create both axial and sagittal views.
 
+```
+interactive=0
+streamline_actors=[bundle_actor,fsub_actor]
 
+fname="axial.png"
+fv.visualize_bundles(streamline_actors,interactive,[axial_slice_actor],
+	[roi_actor],hemi=hemi,camera_angle='axial',filename=fname)
 
+fname="sagittal.png"
+fv.visualize_bundles(streamline_actors,interactive,[sagittal_slice_actor],
+	[roi_actor],hemi=hemi,camera_angle='sagittal',filename=fname)
+```
 
 # `streamline_scalar`
 The `streamline_scalar` function can be used to find summary stats of a given scalar map (e.g. fractional anisotropy) within a given tract, as well as produce tract-profiles for these scalars along the length of the tract. This is a utility function that can be run after or independent from the `extractor` command.
