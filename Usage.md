@@ -325,6 +325,8 @@ fname="sagittal.png"
 fv.visualize_bundles(streamline_actors,interactive,[sagittal_slice_actor],
 	[roi_actor],hemi=hemi,camera_angle='sagittal',filename=fname)
 ```
+![axial](https://github.com/smeisler/fsub_extractor/assets/19805108/b248effe-11d7-4541-97ae-689dd6577552)
+![sagittal](https://github.com/smeisler/fsub_extractor/assets/19805108/b7c7cc28-2cfc-4d90-a8eb-05408f957ba7)
 
 # `streamline_scalar`
 The `streamline_scalar` function can be used to find summary stats of a given scalar map (e.g. fractional anisotropy) within a given tract, as well as produce tract-profiles for these scalars along the length of the tract. This is a utility function that can be run after or independent from the `extractor` command.
