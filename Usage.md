@@ -297,7 +297,7 @@ We will create a second streamline actor to represent the sub-bundle of Arcuate 
 tck=op.join(output_dir,sub,"dwi","subj01_lh_AF_mOTS_words_demo_desc-fsub.tck") 
 color=[1,1,1]
 
-fsub_actor=fv.define_streamline_actor(tck, ref_anatomy, color, opacity=0.05)
+fsub_actor=fv.define_streamline_actor(tck, ref_anatomy, color)
 ```
 
 Next, we will define an ROI actor to represent mOTS-words (the functional ROI that was used in the analysis) using `define_roi_actor`, which takes in a nifti file, a color, an optional opacity value, and an optional ROI value (for a nifti file where different values represent different ROIs).
