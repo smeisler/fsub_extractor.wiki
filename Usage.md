@@ -302,7 +302,7 @@ fsub_actor=fv.define_streamline_actor(tck, ref_anatomy, color, opacity=0.05)
 
 Next, we will define an ROI actor to represent mOTS-words (the functional ROI that was used in the analysis) using `define_roi_actor`, which takes in a nifti file, a color, an optional opacity value, and an optional ROI value (for a nifti file where different values represent different ROIs).
 ```
-path_to_roi=op.join(output_dir,"extractor_outputs",sub,"func","subj01_rec-label2vol_space-DWI_des-mOTS_words_demo.nii.gz")
+path_to_roi=op.join(output_dir,sub,"func","subj01_rec-label2vol_space-DWI_des-mOTS_words_demo.nii.gz")
 color=[1,1,1]
 roi_actor=fv.define_roi_actor(path_to_roi,color)
 ```
