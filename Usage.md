@@ -281,7 +281,7 @@ Let's start by defining some variables that we will use in the rest of the code.
 ```
 sub='subj01'
 hemi='lh'
-output_dir="../"
+output_dir="../extractor_outputs/"
 ```
 We can define streamline actors to represent the bundle and sub-bundle using `define_streamline_actor`, which takes in a tck file, a path to a reference anatomy, a color and an optional opacity value and creates a fury object to represent the streamlines. 
 
