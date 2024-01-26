@@ -271,7 +271,7 @@ After intersecting your functional regions of interest with your bundle, you can
 
 First you will need to import the `fury_viz` package from `fsub_extractor`.
 ```
-from fsub_extractor.utils.fury_viz as fv
+from fsub_extractor.utils import fury_viz as fv
 import pandas as pd
 import os.path as op
 ```
